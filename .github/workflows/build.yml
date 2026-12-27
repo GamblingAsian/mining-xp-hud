@@ -1,0 +1,50 @@
+name: build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Unpack the project zip
+        run: |
+          if [ -f mining-xp-hud.zip ]; then
+            rm -rf src
+            unzip -q mining-xp-hud.zip -d "$RUNNER_TEMP/unpacked"
+            cp -r "$RUNNER_TEMP/unpacked/mining-xp-hud/." .
+          fi
+          if [ ! -f src/main/java/io/github/miningxphud/MiningXPHudClient.java ]; then
+            echo "::error::Source code not found. Upload mining-xp-hud.zip to the top level of the repo."
+            find . -path ./.git -prune -o -type f -print
+            exit 1
+          fi
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '9.9.4'
+
+      - name: Build and test
+        run: gradle build --stacktrace
+
+      - name: Upload mod jar
+        uses: actions/upload-artifact@v7
+        with:
+          name: mining-xp-hud
+          path: build/libs/*.jar
+          if-no-files-found: error
