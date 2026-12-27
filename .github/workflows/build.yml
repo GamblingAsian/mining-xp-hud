@@ -45,6 +45,6 @@ jobs:
       - name: Upload mod jar
         uses: actions/upload-artifact@v7
         with:
-          name: mining-xp-hud
+          name: mining-xp-hud-java
           path: build/libs/*.jar
           if-no-files-found: error
