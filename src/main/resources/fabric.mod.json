@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "miningxphud",
+  "version": "${version}",
+  "name": "Mining XP HUD",
+  "description": "Client-side mining XP and prestige progress overlay.",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["io.github.miningxphud.MiningXPHudClient"]
+  },
+  "mixins": ["miningxphud.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4.1",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

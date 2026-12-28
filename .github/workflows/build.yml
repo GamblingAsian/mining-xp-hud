@@ -15,16 +15,11 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v6
 
-      - name: Unpack the project zip
+      # The source used to live in this zip. Fail loudly so an uploaded zip is not silently ignored.
+      - name: Check for an uploaded project zip
         run: |
           if [ -f mining-xp-hud.zip ]; then
-            rm -rf src
-            unzip -q mining-xp-hud.zip -d "$RUNNER_TEMP/unpacked"
-            cp -r "$RUNNER_TEMP/unpacked/mining-xp-hud/." .
-          fi
-          if [ ! -f src/main/java/io/github/miningxphud/MiningXPHudClient.java ]; then
-            echo "::error::Source code not found. Upload mining-xp-hud.zip to the top level of the repo."
-            find . -path ./.git -prune -o -type f -print
+            echo "::error::mining-xp-hud.zip is no longer used. Delete it, unzip it on your computer and upload the files inside instead (see README.md)."
             exit 1
           fi
 
