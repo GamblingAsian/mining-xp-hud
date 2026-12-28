@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "miningxphud-gametest",
+  "version": "1.0.0",
+  "name": "Mining XP HUD game tests",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": ["io.github.miningxphud.MiningXPHudGameTest"]
+  },
+  "depends": { "miningxphud": "*" }
+}
