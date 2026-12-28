@@ -144,6 +144,18 @@ public final class MiningXPHudGameTest implements FabricClientGameTest {
 		sleep(500);
 		clearChat();
 		context.takeScreenshot("new-run");
+
+		// Two digits, with spacing between them. This was once read as prestige 0.
+		int askedAtNine = requests;
+		total = "76,406.00";
+		left = "XP to next rank: 16,746.00";
+		bar("1\uF0020", "E", "");
+		until("refresh at prestige 10", 8_000, () -> requests > askedAtNine && Long.valueOf(76_406).equals(reading().xp()));
+		sleep(500);
+		check("prestige 10 E", Integer.valueOf(10).equals(reading().prestige()) && "E".equals(reading().rank()));
+		check("not ready to prestige at 10 E", !MiningXPHudClient.readyToPrestige());
+		clearChat();
+		context.takeScreenshot("prestige-10");
 	}
 
 	private static XPParser.Reading reading() {

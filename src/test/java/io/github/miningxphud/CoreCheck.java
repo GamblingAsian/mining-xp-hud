@@ -99,6 +99,22 @@ public final class CoreCheck {
 		var badge = BossBarParser.badge("1\uF015\uEFCC\uE004" + "8\uF002-\uF002A\uF06E2.01K");
 		check(badge != null && badge.prestige() == 8 && badge.rank().equals("A"), "badge");
 
+		// From prestige 10 on there are two digits, with or without spacing between them.
+		for (String ten : new String[] {"10", "1\uF0020"}) {
+			badge = BossBarParser.badge("1\uF015\uEFCC\uE004" + ten + "\uF002-\uF002E\uF06E29.5K");
+			check(badge != null && badge.prestige() == 10 && badge.rank().equals("E"), "prestige 10 badge");
+		}
+
+		badge = BossBarParser.badge("1\uF015\uEFCC\uE004" + "0\uF002-\uF002E\uF06E2.01K");
+		check(badge != null && badge.prestige() == 0, "skill level is not part of prestige 0");
+
+		// Figures from the game at prestige 10, rank E. 76,406 is enough for prestige 1 but not for 11.
+		var ten = new MiningXPTracker();
+		ten.badge("E", 10, true);
+		ten.accept(parser.parse("Total XP: 76,406.00\nXP to next rank: 16,746.00"), 0);
+		check(!ten.readyToPrestige() && ten.latest().required() == 93_152, "prestige 10 is not ready");
+		check(RankCurve.start(93_152, 513_246) != null, "prestige 10 rank E");
+
 		var session = new SessionStats();
 		check(session.activeMillis(5_000) == 0 && !session.paused(5_000), "session not started");
 		session.gain(10, 100_000);
