@@ -42,7 +42,7 @@ public final class HUDConfigScreen extends Screen {
 		int row = count / 2;
 		addRenderableWidget(Button.builder(Component.literal("Lines: order, show, hide"), button -> {
 			c.save();
-			minecraft.gui.setScreen(new HUDOrderScreen());
+			minecraft.gui.setScreen(new HUDOrderScreen(this));
 		}).pos(width / 2 - 152 + column * 154, height - 188 + row * 22).size(150, 20).build());
 	}
 

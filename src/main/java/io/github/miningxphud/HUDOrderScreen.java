@@ -15,8 +15,12 @@ public final class HUDOrderScreen extends Screen {
 			"rank", "Rank | Prestige", "prestige", "XP to prestige", "prestigeEta", "Prestige ETA",
 			"session", "Session time", "sessionXp", "Session XP");
 
-	public HUDOrderScreen() {
+	private final Screen parent;
+
+	/** Goes back to the parent when it closes. */
+	public HUDOrderScreen(Screen parent) {
 		super(Component.literal("Line order"));
+		this.parent = parent;
 	}
 
 	private int top() {
@@ -73,7 +77,7 @@ public final class HUDOrderScreen extends Screen {
 	@Override
 	public void onClose() {
 		MiningXPHudClient.config.save();
-		minecraft.gui.setScreen(new HUDConfigScreen());
+		minecraft.gui.setScreen(parent);
 	}
 
 	@Override
