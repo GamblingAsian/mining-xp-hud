@@ -6,7 +6,8 @@
   "description": "Client-side mining XP and prestige progress overlay.",
   "environment": "client",
   "entrypoints": {
-    "client": ["io.github.miningxphud.MiningXPHudClient"]
+    "client": ["io.github.miningxphud.MiningXPHudClient"],
+    "gamblingasian:menu": ["io.github.miningxphud.MenuEntry"]
   },
   "mixins": ["miningxphud.mixins.json"],
   "depends": {

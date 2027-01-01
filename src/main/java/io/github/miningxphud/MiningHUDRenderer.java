@@ -36,12 +36,13 @@ public final class MiningHUDRenderer implements HudElement {
 
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor graphics) {
-		HUDConfig config = MiningXPHudClient.config;
-
-		if (!config.enabled) {
-			return;
+		if (MiningXPHudClient.config.enabled && !MenuHook.moving()) {
+			extract(graphics);
 		}
+	}
 
+	static void extract(GuiGraphicsExtractor graphics) {
+		HUDConfig config = MiningXPHudClient.config;
 		long now = System.currentTimeMillis();
 
 		if (now - builtAt >= TEXT_MS || now < builtAt) {

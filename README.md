@@ -44,6 +44,8 @@ the game closes. The repository must be public.
 
 Settings are saved in `config/miningxphud.json`.
 
+All settings are also in the [MineBounds Mod Menu](https://github.com/GamblingAsian/minebounds-mod-menu) (F8), if you have that mod.
+
 ## How the server's progression works
 
 From https://minebounds.com/wiki/ranks: ranks A to Z in each prestige, prestiges up to 40.
